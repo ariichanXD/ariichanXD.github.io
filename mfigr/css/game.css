@@ -1,0 +1,27 @@
+#pointAmount {
+    color: rgb(156, 255, 255);
+    font-size: 25px;
+    padding-bottom: 10px;
+}
+
+#levelAmount {
+    color: rgb(217, 197, 255);
+    font-size: 20px;
+    padding-bottom: 5px;
+}
+
+#supPointsAmount {
+    color: rgb(255, 73, 200);
+    font-size: 22px;
+    padding-bottom: 5px;
+}
+
+#log-25 {
+    color: rgb(217, 197, 255);
+    font-weight: bold;
+}
+
+#log-53 {
+    color: rgb(255, 73, 200);
+    font-weight: bold;
+}

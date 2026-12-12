@@ -1,0 +1,11 @@
+html {
+    background-color: black;
+    color: white;
+    text-align: center;
+    font-family: monospace;
+    font-size: 17px;
+}
+
+p {
+    margin: 5px;
+}

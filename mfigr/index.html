@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mfig ~ Remastered</title>
+    
+    <!--CSS-->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/game.css">
+
+    <!--Utils-->
+    <script src="js/utils/break_eternity.js"></script>
+    <script src="js/utils/format.js"></script>
+    <script src="js/utils/shortcut.js"></script>
+    <!--Scripts-->
+    <script src="js/player.js"></script>
+    <script src="js/game/upgrades.js"></script>
+    <script src="js/game/points.js"></script>
+    <script src="js/game/levels.js"></script>
+    <script src="js/game/superPoints.js"></script>
+</head>
+<body>
+    <p id="pointAmount">0 Points</p>
+    <p id="supPointsAmount" style="display: none;">0 Super-Points -> x1 Points</p>
+    <p id="levelAmount" style="display: none;">0 Levels [0 / 10 XP] <sub>+0 XP/sec</sub> -> x1 Points</p>
+    <br>
+    <button onclick="attemptToUpgrade()" id="upgrader">Upgrader</button>
+    <div id="upgradeLog"></div><br><br>
+    <b><p id="timePlayed">Time Played: 0s</p></b>
+    <p>© 2026-2027 Aterize Studios | <a href="https://discord.gg/Ck9YD6AFay" target="_blank">Discord</a></p>
+    <br> <br> <br> <br> <br> <br> <br> <br>
+    <button onclick="hardReset()">Hard reset game</button>
+
+    <!--After load-->
+    <script src="js/update.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
