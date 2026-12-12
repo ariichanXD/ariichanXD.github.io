@@ -1,0 +1,42 @@
+body {
+    background-color: black;
+    color: white;
+    font-family: monospace;
+    padding-inline: clamp(20px, 40vw, 500px); 
+}
+
+a {
+    display: block;
+    color: aqua;
+    font-size: 30px;
+    text-align: center;
+}
+
+p {
+    margin: 0;
+    padding: 0;
+    font-size: large;
+}
+
+h1 {
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    margin: 0;
+    padding: 0;
+
+}
+
+.sub {
+    padding-left: 30px;
+}
+
+.subsub {
+    padding-left: 60px;
+}
+
+.new {color: lime;}
+.changes {color: orange;}
+.end {color: lightgreen;}

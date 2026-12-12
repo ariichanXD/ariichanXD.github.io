@@ -1,0 +1,6 @@
+body {
+    background-color: black;
+    color: white;
+    font-family: monospace;
+    padding-inline: clamp(20px, 40vw, 500px); 
+}
