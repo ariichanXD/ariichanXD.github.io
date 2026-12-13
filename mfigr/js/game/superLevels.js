@@ -2,6 +2,10 @@ const SULEVELS = {
     amount: E(0),
     ef(){
         let form = E(100).pow(this.amount.pow(1.2))
+
+        if (this.amount.gte(171)) {
+            form = E(100).pow(this.amount.sub(171).pow(1.1)).mul('1e950')
+        }
         return form
     },
     lvlForm(){

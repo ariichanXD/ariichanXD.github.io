@@ -68,6 +68,11 @@ const PTS = {
         if (hasUpgrade(119)) x = x.mul(1e100)
         if (hasUpgrade(120)) x = x.mul(1e70)
         if (hasUpgrade(123)) x = x.mul(getUpgradeEffect(123))
+        if (hasUpgrade(136)) x = x.mul(getUpgradeEffect(136))
+        if (hasUpgrade(138)) x = x.mul('1.79e308')
+        if (hasUpgrade(151)) x = x.mul(getUpgradeEffect(151))
+        if (hasUpgrade(162)) x = x.mul('e30000')
+        if (hasUpgrade(163)) x = x.mul('e50000')
 
         x = x.mul(LEVELS.lvlEf())
         if (hasUpgrade(53)) x = x.mul(SUPOINTS.ef())
@@ -75,7 +80,17 @@ const PTS = {
 
         if (hasUpgrade(101)) x = x.pow(1.01)
         if (hasUpgrade(116)) x = x.pow(1.01)
-        
+        if (hasUpgrade(127)) x = x.pow(1.01)
+        if (hasUpgrade(128)) x = x.pow(1.01)
+        if (hasUpgrade(129)) x = x.pow(1.02)
+        if (hasUpgrade(131)) x = x.pow(1.01)
+        if (hasUpgrade(132)) x = x.pow(1.03)
+        if (hasUpgrade(152)) x = x.pow(1.01)
+        if (hasUpgrade(164)) x = x.pow(1.02)
+        if (hasUpgrade(169)) x = x.pow(1.03)
+        if (hasUpgrade(173)) x = x.pow(1.04)
+        if (hasUpgrade(174)) x = x.pow(1.13)
+
         return x
     },
     update(){

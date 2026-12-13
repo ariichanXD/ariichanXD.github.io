@@ -13,6 +13,12 @@ const SUPOINTS = {
         if (hasUpgrade(94)) x = x.mul(1.1)
         if (hasUpgrade(114)) x = x.mul(1.1)
         if (hasUpgrade(125)) x = x.mul(1.05)
+        if (hasUpgrade(157)) x = x.mul(1.2)
+        if (hasUpgrade(158)) x = x.mul(1.3)
+        if (hasUpgrade(160)) x = x.mul(1.4)
+        if (hasUpgrade(170)) x = x.mul(2)
+        if (hasUpgrade(171)) x = x.mul(2)
+        
 
         return x
     },
@@ -22,6 +28,8 @@ const SUPOINTS = {
         if (hasUpgrade(93)) powVal = powVal.add(getUpgradeEffect(91))
 
         let x = powVal.pow(this.amount)
+
+        if (this.amount.gte(1e7)) x = powVal.pow(this.amount.div(1e7).sqrt().mul(1e7))
 
         return x
     },

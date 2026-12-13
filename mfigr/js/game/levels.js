@@ -44,11 +44,27 @@ const LEVELS = {
         if (hasUpgrade(113)) x = x.mul(1e12)
         if (hasUpgrade(115)) x = x.mul(1e33)
         if (hasUpgrade(124)) x = x.mul(getUpgradeEffect(124))
-
+        if (hasUpgrade(137)) x = x.mul(getUpgradeEffect(137))
+        if (hasUpgrade(139)) x = x.mul(1e35)
+        if (hasUpgrade(140)) x = x.mul(1e40)
+        if (hasUpgrade(161)) x = x.mul(1e70)
+        if (hasUpgrade(167)) x = x.mul('1e1000')
+        if (hasUpgrade(168)) x = x.mul('1e1000')
+        
         x = x.mul(SULEVELS.ef())
 
         if (hasUpgrade(100)) x = x.pow(1.11)
         if (hasUpgrade(116)) x = x.pow(1.01)
+        if (hasUpgrade(130)) x = x.pow(1.01)
+        if (hasUpgrade(133)) x = x.pow(1.01)
+        if (hasUpgrade(134)) x = x.pow(1.02)
+        if (hasUpgrade(135)) x = x.pow(1.04)
+        if (hasUpgrade(153)) x = x.pow(1.05)
+        if (hasUpgrade(156)) x = x.pow(1.08)
+        if (hasUpgrade(159)) x = x.pow(1.01)
+        if (hasUpgrade(165)) x = x.pow(1.1)
+        if (hasUpgrade(166)) x = x.pow(1.1)
+        if (hasUpgrade(172)) x = x.pow(1.1)
 
         return x
     },
@@ -59,8 +75,18 @@ const LEVELS = {
         if (hasUpgrade(50)) powVal = powVal.add(0.1)
         if (hasUpgrade(78)) powVal = powVal.add(0.1)
         if (hasUpgrade(91)) powVal = powVal.add(getUpgradeEffect(91))
+        if (hasUpgrade(141)) powVal = powVal.add(0.2)
+        if (hasUpgrade(142)) powVal = powVal.add(0.2)
+        if (hasUpgrade(143)) powVal = powVal.add(0.5)
+        if (hasUpgrade(144)) powVal = powVal.add(0.5)
+        if (hasUpgrade(145)) powVal = powVal.add(0.5)
+        if (hasUpgrade(146)) powVal = powVal.add(1.5)
+        if (hasUpgrade(147)) powVal = powVal.add(4.5)
 
         let form = powVal.pow(x)
+
+        if (hasUpgrade(150)) form = form.pow(2)
+
         return form
     },
     lvlForm(){
