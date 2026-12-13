@@ -16,6 +16,12 @@
     padding-bottom: 5px;
 }
 
+#supLevelsAmount {
+    color: rgb(73, 76, 255);
+    font-size: 20px;
+    padding-bottom: 5px;
+}
+
 #log-25 {
     color: rgb(217, 197, 255);
     font-weight: bold;
@@ -23,5 +29,10 @@
 
 #log-53 {
     color: rgb(255, 73, 200);
+    font-weight: bold;
+}
+
+#log-100 {
+    color: rgb(73, 76, 255);
     font-weight: bold;
 }

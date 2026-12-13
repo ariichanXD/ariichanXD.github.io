@@ -11,6 +11,7 @@ function mainLoop() {
     PTS.update()
     LEVELS.update()
     SUPOINTS.update()
+    SULEVELS.update()
     UpdateUI()
 
     lastU = Date.now()

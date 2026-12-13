@@ -22,7 +22,34 @@ const LEVELS = {
         if (hasUpgrade(50)) x = x.mul(50)
         if (hasUpgrade(55)) x = x.mul(100)
         if (hasUpgrade(57)) x = x.mul(getUpgradeEffect(57))
-        
+        if (hasUpgrade(62)) x = x.mul(123)
+        if (hasUpgrade(63)) x = x.mul(getUpgradeEffect(12))
+        if (hasUpgrade(67)) x = x.mul(67)
+        if (hasUpgrade(68)) x = x.mul(670)
+        if (hasUpgrade(70)) x = x.mul(getUpgradeEffect(70))
+        if (hasUpgrade(73)) x = x.mul(500)
+        if (hasUpgrade(76)) x = x.mul(getUpgradeEffect(75))
+        if (hasUpgrade(77)) x = x.mul(getUpgradeEffect(75))
+        if (hasUpgrade(80)) x = x.mul(543)
+        if (hasUpgrade(88)) x = x.mul(1e3)
+        if (hasUpgrade(89)) x = x.mul(1e4)
+        if (hasUpgrade(90)) x = x.mul(1e5)
+        if (hasUpgrade(92)) x = x.mul(1e6)
+        if (hasUpgrade(95)) x = x.mul(5e5)
+        if (hasUpgrade(99)) x = x.mul(6.66e9)
+        if (hasUpgrade(102)) x = x.mul(1e3)
+        if (hasUpgrade(103)) x = x.mul(1e7)
+        if (hasUpgrade(111)) x = x.mul(1.11e5)
+        if (hasUpgrade(112)) x = x.mul(1e11)
+        if (hasUpgrade(113)) x = x.mul(1e12)
+        if (hasUpgrade(115)) x = x.mul(1e33)
+        if (hasUpgrade(124)) x = x.mul(getUpgradeEffect(124))
+
+        x = x.mul(SULEVELS.ef())
+
+        if (hasUpgrade(100)) x = x.pow(1.11)
+        if (hasUpgrade(116)) x = x.pow(1.01)
+
         return x
     },
     lvlEf(){
@@ -30,16 +57,26 @@ const LEVELS = {
         let powVal = E(1.5)
 
         if (hasUpgrade(50)) powVal = powVal.add(0.1)
+        if (hasUpgrade(78)) powVal = powVal.add(0.1)
+        if (hasUpgrade(91)) powVal = powVal.add(getUpgradeEffect(91))
 
         let form = powVal.pow(x)
         return form
     },
     lvlForm(){
-        let form = player.lvlXp.div(10).log(2).add(1)
+        let powVal = E(2)
+
+        if (hasUpgrade(79)) powVal = powVal.sub(0.1)
+
+        let form = player.lvlXp.div(10).log(powVal).add(1)
         return form.max(0).floor()
     },
     nextLvlReq(){
-        let form = E(2).pow(this.level).mul(10)
+        let powVal = E(2)
+
+        if (hasUpgrade(79)) powVal = powVal.sub(0.1)
+
+        let form = powVal.pow(this.level).mul(10)
         return form
     },
 
