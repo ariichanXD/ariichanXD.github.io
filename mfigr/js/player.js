@@ -1,3 +1,4 @@
+// G
 function getRawData() {
     return {
 		timePlayed: 0,
