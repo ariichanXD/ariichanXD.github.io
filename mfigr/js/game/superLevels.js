@@ -6,6 +6,10 @@ const SULEVELS = {
         if (this.amount.gte(171)) {
             form = E(100).pow(this.amount.sub(171).pow(1.1)).mul('1e950')
         }
+        if (this.amount.gte(3e4) && !hasUpgrade(186)) {
+            form = E(10).pow(this.amount.sub(3e4).pow(1.1)).mul('e168111')
+        }
+        if (!hasUpgrade(182)) form = form.min('e5e5')
         return form
     },
     lvlForm(){

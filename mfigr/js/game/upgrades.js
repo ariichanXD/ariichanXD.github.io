@@ -275,7 +275,7 @@ function getUpgTemp(){
                     let expVal = E(1.1)
                     let form = expVal.pow(LEVELS.level)
                     if (form.gte('e6750')) form = form.div('e6750').sqrt().mul('e6750')
-                    if (form.gte('e12000')) form = form.div('e12000').root(5).mul('e12000')
+                    if (form.gte('e12000') && !hasHyperUpgrade(21)) form = form.div('e12000').root(5).mul('e12000')
                     return form
                 }
                 return LEVELS.level.add(1)
@@ -538,7 +538,10 @@ function getUpgTemp(){
             subF(){player.points = player.points.sub(this.req)}
         },
         70: {
-            effect(){return player.lvlXp.add(1).pow(0.1).min('e2570')},
+            effect(){
+                let form = player.lvlXp.add(1).pow(0.1)
+                return hasUpgrade(185) ? form : form.min('e2570')
+            },
             desc: `XP is boosted based on XP (x{E})`,
             req: E(1.11e111),
             reqDesc: `${F(E(1.11e111))} Points`,
@@ -820,22 +823,22 @@ function getUpgTemp(){
         },
         109: {
             desc: `x1Qd Points`,
-            req: E('1e1965'),
-            reqDesc: `${F(E('1e1965'))} Points`,
+            req: E('1e1955'),
+            reqDesc: `${F(E('1e1955'))} Points`,
             cur(){return player.points},
             subF(){player.points = player.points.sub(this.req)}
         },
         110: {
             desc: `x1e33 Points`,
-            req: E('1e2040'),
-            reqDesc: `${F(E('1e2040'))} Points`,
+            req: E('1e2030'),
+            reqDesc: `${F(E('1e2030'))} Points`,
             cur(){return player.points},
             subF(){player.points = player.points.sub(this.req)}
         },
         111: {
             desc: `x111,000 XP and Points`,
-            req: E('1e2202'),
-            reqDesc: `${F(E('1e2202'))} Points`,
+            req: E('1e2195'),
+            reqDesc: `${F(E('1e2195'))} Points`,
             cur(){return player.points},
             subF(){player.points = player.points.sub(this.req)}
         },
@@ -919,13 +922,19 @@ function getUpgTemp(){
         123: {
             effect(){return SUPOINTS.amount.pow(SULEVELS.amount)},
             desc: `Super-Points and Super-Levels boost Points (x{E})`,
-            req: E('e14100'),
-            reqDesc: `${F(E('e14100'))} Points`,
+            req: E('e14140'),
+            reqDesc: `${F(E('e14140'))} Points`,
             cur(){return player.points},
             subF(){player.points = player.points.sub(this.req)}
         },
         124: {
-            effect(){return getUpgradeEffect(123).pow(0.1).min('e1750')},
+            effect(){
+                let form = getUpgradeEffect(123).pow(0.01)
+                if (hasUpgrade(180)) {
+                    return hasUpgrade(184) ? form : form.min('e10000')
+                }
+                return getUpgradeEffect(123).pow(0.1).min('e1750')
+            },
             desc: `Previous upgrade applies to XP with ^0.1 nerf (x{E})`,
             req: E('e16440'),
             reqDesc: `${F(E('e16440'))} Points`,
@@ -1023,7 +1032,8 @@ function getUpgTemp(){
         137: {
             effect(){
                 let powVal = E(0.01)
-                return player.lvlXp.add(1).pow(powVal)
+                let form = player.lvlXp.add(1).pow(powVal)
+                return hasHyperUpgrade(23) ? form : form.min('e5000')
             },
             desc: `XP get boosted based on XP (x{E})`,
             req: E('e172850'),
@@ -1075,8 +1085,8 @@ function getUpgTemp(){
         },
         144: {
             desc: `Improve Level's effect`,
-            req: E('e266000'),
-            reqDesc: `${F(E('e266000'))} Points`,
+            req: E('e265700'),
+            reqDesc: `${F(E('e265700'))} Points`,
             cur(){return player.points},
             subF(){player.points = player.points.sub(this.req)}
         },
@@ -1297,16 +1307,114 @@ function getUpgTemp(){
             subF(){player.points = player.points.sub(this.req)}
         },
         175: {
-            desc: `Unlock ???`,
+            desc: `Unlock "Hyper" section. ^1.0135 Points and x10,000 XP`,
             req: E('e5.771e7'),
             reqDesc: `${F(E('e5.771e7'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        176: {
+            desc: `^1.01 Points`,
+            req: E('e7.5e7'),
+            reqDesc: `${F(E('e7.5e7'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        177: {
+            desc: `^1.02 Points`,
+            req: E('e8.5339e7'),
+            reqDesc: `${F(E('e8.5339e7'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        178: {
+            desc: `^1.1 XP`,
+            req: E('e9.6144e7'),
+            reqDesc: `${F(E('e9.6144e7'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        179: {
+            desc: `x1.5 Super-Points`,
+            req: E('e1.0724e8'),
+            reqDesc: `${F(E('e1.0724e8'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        180: {
+            desc: `Delay the hardcap from 124th Upgrade but reduce the rate to ^0.01`,
+            req: E('e1.18037e8'),
+            reqDesc: `${F(E('e1.18037e8'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        181: {
+            desc: `x1.5 Super-Points`,
+            req: E('e1.19422e8'),
+            reqDesc: `${F(E('e1.19422e8'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        182: {
+            desc: `x1e500,000 XP and uncap Super-Level's effect, but will only boost Point gain`,
+            req: E('e2e8'),
+            reqDesc: `${F(E('e2e8'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        183: {
+            desc: `^1.3 XP gain`,
+            req: E('e2.40874e8'),
+            reqDesc: `${F(E('e2.40874e8'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        184: {
+            desc: `Remove the hardcap from 124th Upgrade`,
+            req: E('e2.834515e8'),
+            reqDesc: `${F(E('e2.834515e8'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        185: {
+            desc: `Remove the hardcap from 70th Upgrade`,
+            req: E('e2.8709528e8'),
+            reqDesc: `${F(E('e2.8709528e8'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        186: {
+            desc: `Remove one of softcaps from Super-Level's effect`,
+            req: E('e2.016e9'),
+            reqDesc: `${F(E('e2.016e9'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        187: {
+            desc: `^1.05 Points`,
+            req: E('e4.605e9'),
+            reqDesc: `${F(E('e4.605e9'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        188: {
+            desc: `^1.1 Points`,
+            req: E('e5.14e9'),
+            reqDesc: `${F(E('e5.14e9'))} Points`,
+            cur(){return player.points},
+            subF(){player.points = player.points.sub(this.req)}
+        },
+        189: {
+            desc: `^1.03 XP`,
+            req: E('e6.517e9'),
+            reqDesc: `${F(E('e6.517e9'))} Points`,
             cur(){return player.points},
             subF(){player.points = player.points.sub(this.req)}
         },
     }
 }
 
-let amtLogs = 0
+var amtLogs = 0
 
 function getUpgradeInfo(id=player.upgradeCount) {
     return UPGS.upgrades[id+1]
@@ -1315,7 +1423,7 @@ function getUpgradeInfo(id=player.upgradeCount) {
 function updateUpgraderUI(){
     let info = getUpgradeInfo()
     if (info != null) {
-        document.getElementById("upgrader").innerHTML = `[#${player.upgradeCount+1}] ${info.desc.replace(/\s*\([^)]*\)/g, "")} - ${info.reqDesc}`
+        document.getElementById("upgrader").innerHTML = `<b>[#${player.upgradeCount+1}]</b> ${info.desc.replace(/\s*\([^)]*\)/g, "")} - <b>${info.reqDesc}</b>`
     } else {
         document.getElementById("upgrader").innerHTML = `Maxed Upgrades`
     }
@@ -1329,12 +1437,22 @@ function updateUpgraderUI(){
         let newlog = document.createElement("p")
         let upg = getUpgradeInfo(i-1)
         newlog.id = "log-"+i
+        newlog.className = "upglog"
         newlog.innerHTML = `[#${i}] ${upg.desc} - ${upg.reqDesc}`
         document.getElementById("upgradeLog").appendChild(newlog);
         if (i >= amtLogs) {
             amtLogs = i
         }
     }
+}
+
+function clearUpgLogs() {
+    if (amtLogs >= 1) {
+        for (i=amtLogs;i>0;i--) {
+            document.getElementById("log-"+i).remove()
+        }
+    }
+    amtLogs = 0
 }
 
 function attemptToUpgrade() {

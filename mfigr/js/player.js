@@ -1,9 +1,17 @@
 function getRawData() {
     return {
 		timePlayed: 0,
-        points: E(0),
+        points: E("e6e7"),
         upgradeCount: 0,
         lvlXp: E(1),
+
+		hyper: {
+			points: E(2e37),
+			total: E(2e37),
+			upgrades: 0,
+			unlocked: false,
+			prestiged: true,
+		},
     }
 }
 

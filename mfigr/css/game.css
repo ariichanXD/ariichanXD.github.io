@@ -4,6 +4,11 @@
     padding-bottom: 10px;
 }
 
+#hyperAmount {
+    color: rgb(255, 159, 33);
+    font-weight: bold;
+}
+
 #levelAmount {
     color: rgb(217, 197, 255);
     font-size: 20px;
@@ -20,6 +25,10 @@
     color: rgb(73, 76, 255);
     font-size: 20px;
     padding-bottom: 5px;
+}
+
+.hupglog {
+    color: orange;
 }
 
 #log-25 {
@@ -40,4 +49,50 @@
 #log-175 {
     color: rgb(255, 114, 109);
     font-weight: bold;
+}
+
+#hardReset {
+    background-image: linear-gradient(#3d0000);
+    border: 3px rgb(156, 0, 0) solid;
+    color: rgb(255, 135, 135);
+    font-weight: bold;
+    box-shadow: 0 0 0px rgb(255, 0, 0);
+}
+
+.topbar {
+    font-size: 16px;
+}
+
+#upgrader {
+    font-size: 17px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+#hupgrader {
+    font-size: 17px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-image: linear-gradient(rgb(48, 36, 19));
+    border: 3px rgb(99, 75, 41) solid;
+    color: rgb(255, 195, 105);
+    box-shadow: 0 0 0px rgb(255, 195, 105);
+}
+
+#hyperTabB, #hyperReset, #hupgrader {
+    background-image: linear-gradient(rgb(48, 36, 19));
+    border: 3px rgb(99, 75, 41) solid;
+    color: rgb(255, 195, 105);
+    box-shadow: 0 0 0px rgb(255, 195, 105);
+}
+#hyperTabB:hover, #hyperReset:hover, #hupgrader:hover {
+    background-image: linear-gradient(rgb(87, 65, 35));
+    border: 3px rgb(197, 150, 83) solid;
+    box-shadow: 0 0 10px rgb(255, 195, 105);
+}
+
+#hyperTabB:active, #hyperReset:active, #hupgrader:active {
+    background-image: linear-gradient(rgb(124, 93, 50));
+    border: 3px rgb(245, 185, 102) solid;
+    box-shadow: 0 0 10px rgb(255, 219, 165);
 }

@@ -50,8 +50,14 @@ const LEVELS = {
         if (hasUpgrade(161)) x = x.mul(1e70)
         if (hasUpgrade(167)) x = x.mul('1e1000')
         if (hasUpgrade(168)) x = x.mul('1e1000')
+        if (hasUpgrade(175)) x = x.mul(1e4)
+        if (hasUpgrade(182)) x = x.mul('e5e5')
         
-        x = x.mul(SULEVELS.ef())
+        if (hasHyperUpgrade(1)) x = x.mul(10)
+        if (hasHyperUpgrade(2)) x = x.mul(1e3)
+        if (hasHyperUpgrade(3)) x = x.mul(1e4)
+        
+        if (!hasUpgrade(182)) x = x.mul(SULEVELS.ef())
 
         if (hasUpgrade(100)) x = x.pow(1.11)
         if (hasUpgrade(116)) x = x.pow(1.01)
@@ -65,11 +71,24 @@ const LEVELS = {
         if (hasUpgrade(165)) x = x.pow(1.1)
         if (hasUpgrade(166)) x = x.pow(1.1)
         if (hasUpgrade(172)) x = x.pow(1.1)
+        if (hasUpgrade(178)) x = x.pow(1.1)
+        if (hasUpgrade(183)) x = x.pow(1.3)
+        if (hasUpgrade(189)) x = x.pow(1.03)
+
+        if (hasHyperUpgrade(6)) x = x.pow(1.01)
+        if (hasHyperUpgrade(11)) x = x.pow(1.04)
+        if (hasHyperUpgrade(12)) x = x.pow(1.2)
+        if (hasHyperUpgrade(13)) x = x.pow(1.1)
+        if (hasHyperUpgrade(14)) x = x.pow(1.2)
+        if (hasHyperUpgrade(19)) x = x.pow(1.1)
 
         return x
     },
     lvlEf(){
         let x = this.level
+
+        if (hasHyperUpgrade(16)) x = x.mul(2)
+
         let powVal = E(1.5)
 
         if (hasUpgrade(50)) powVal = powVal.add(0.1)

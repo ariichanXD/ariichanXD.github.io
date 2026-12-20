@@ -19,5 +19,6 @@ function mainLoop() {
 
 load()
 updateUpgraderUI()
+updateHUpgraderUI()
 setInterval(mainLoop, 33)
 setInterval(save, 5000)

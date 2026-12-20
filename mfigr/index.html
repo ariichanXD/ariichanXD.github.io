@@ -20,19 +20,54 @@
     <script src="js/game/levels.js"></script>
     <script src="js/game/superPoints.js"></script>
     <script src="js/game/superLevels.js"></script>
+    <script src="js/game/hyper/reset.js"></script>
+    <script src="js/game/hyper/points.js"></script>
+    <script src="js/game/hyper/upgrades.js"></script>
 </head>
 <body>
-    <p id="pointAmount">0 Points</p>
-    <p id="supPointsAmount" style="display: none;">0 Super-Points -> x1 Points</p>
-    <p id="levelAmount" style="display: none;">0 Levels [0 / 10 XP] <sub>+0 XP/sec</sub> -> x1 Points</p>
-    <p id="supLevelsAmount" style="display: none;">0 Super-Levels [0 / 1e120 XP] -> x1 Points and XP</p>
-    <br>
-    <button onclick="attemptToUpgrade()" id="upgrader">Upgrader</button>
-    <div id="upgradeLog"></div><br><br>
-    <b><p id="timePlayed">Time Played: 0s</p></b>
-    <p>© 2026-2027 Aterize Studios | <a href="https://discord.gg/Ck9YD6AFay" target="_blank">Discord</a></p>
-    <br> <br> <br> <br> <br> <br> <br> <br>
-    <button onclick="hardReset()">Hard reset game</button>
+    <p id="pointAmount" style="padding-bottom: 1px;">0 Points</p>
+    <p id="hyperAmount" style="padding-bottom: 3px;">0 Hyper-Points</p>
+    <div id="topbar" style="margin: 4px; padding-bottom: 7px;">
+        <button id="mainTabB" class="topbar" onclick="switchTab('mainTab')">Main</button>
+        <button id="hyperTabB" class="topbar" onclick="switchTab('hyperTab')" style="display: none;">Hyper</button>
+        <button id="otherTabB" class="topbar" onclick="switchTab('otherTab')">Other</button>
+    </div>
+    <div id="mainTab" class="tab">
+        <button onclick="attemptToUpgrade()" id="upgrader" style="margin-bottom: 5px;">Upgrader</button> <br>
+        <button onclick="attemptToHUpgrade()" id="hupgrader" style="margin-bottom: 5px;">HUpgrader</button> <br>
+        <p id="supPointsAmount" style="display: none;">0 Super-Points -> x1 Points</p>
+        <p id="levelAmount" style="display: none;">0 Levels [0 / 10 XP] <sub>+0 XP/sec</sub> -> x1 Points</p>
+        <p id="supLevelsAmount" style="display: none;">0 Super-Levels [0 / 1e120 XP] -> x1 Points and XP</p> <br>
+        <b>Bought upgrades:</b><br>
+        <div style="display: inline-flex; display: flex; justify-content: center; gap: 20px; ">
+            <div id="upgradeLog"></div>
+            <div id="hupgradeLog"></div>
+        </div>
+    </div>
+    <div id="hyperTab" class="tab" style="display: none;">
+        <button style="margin-bottom: 5px;" id="hyperReset" onclick="hyperReset()">
+            <h2 style="color: rgb(255, 153, 0); text-shadow: 0 0 5px rgb(155, 155, 0);"><b>[ HYPER RESET ]</b></h2>
+            <span style="color: white;">Reset all your upgrades and everything before Hyper in exchange for powerful Hyper-Points. <br>
+            On first reset unlock Hyper-Upgrades </span>
+            <br>
+            <p id="hyperResetReq">You need e60,000,000 Points and Upgrade #175 bought to reset</p>
+        </button>
+        <p id="totalHyper">You have 0 total Hyper-Points -> x1 Points</p>
+    </div>
+    <div id="otherTab" class="tab" style="display: none;">
+        <p id="timePlayed" style="margin-bottom: 10px; margin-top: 10px;">Time Played: 0s</p>
+        <div>
+            <button onclick="save()">Save</button>
+            <button onclick="exportData()">Export</button>
+            <button onclick="importData()">Import</button>
+        </div>
+        <br> <br>
+        <p>v1.0</p>
+        <p>my first incremental game ~ Remastered (Upgrading Incremental)</p>
+        <p>© 2026-2027 Aterize Studios | <a href="https://discord.gg/Ck9YD6AFay" target="_blank">Discord</a></p>
+        <br>
+        <button onclick="hardReset()" id="hardReset">Hard reset game</button>
+    </div>
 
     <!--After load-->
     <script src="js/update.js"></script>
